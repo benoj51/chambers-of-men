@@ -1,0 +1,76 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Chambers of Men{% endblock %}</title>
+<meta name="description" content="{% block description %}A brotherhood restoring men to the image of God. Awaken. Equip. Deploy.{% endblock %}">
+{% block robots %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chambers of Men">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="{% block og_title %}Chambers of Men{% endblock %}">
+<meta property="og:description" content="A brotherhood restoring men to the image of God. Awaken. Equip. Deploy.">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{{ site_url }}{% static 'site/img/og.png' %}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'site/img/favicon-32.png' %}">
+<link rel="apple-touch-icon" href="{% static 'site/img/apple-touch-icon.png' %}">
+<link rel="stylesheet" href="{% static 'site/site.css' %}">
+<script>document.documentElement.classList.add('js')</script>
+<script src="{% static 'site/site.js' %}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% with here=request.resolver_match.url_name %}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{% url 'home' %}" aria-label="Chambers of Men, home"><span class="mark" aria-hidden="true"></span><span>Chambers of Men</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="{% url 'about' %}"{% if here == 'about' %} aria-current="page"{% endif %}>About</a>
+      <a href="{% url 'how_it_works' %}"{% if here == 'how_it_works' %} aria-current="page"{% endif %}>How it works</a>
+      <a href="{% url 'events' %}"{% if here == 'events' %} aria-current="page"{% endif %}>Events</a>
+      <a href="{% url 'media' %}"{% if here == 'media' %} aria-current="page"{% endif %}>Media</a>
+      <a href="{% url 'contact' %}"{% if here == 'contact' %} aria-current="page"{% endif %}>Contact</a>
+    </nav>
+    <a class="btn btn-main" href="{% url 'join' %}">Join</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+  </div>
+</header>
+{% endwith %}
+<main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+</main>
+{% block closing %}
+<section class="closing">
+  <div class="wrap">
+    <div><h2>You're not alone, brother.</h2><p>Tell us who you are, and a leader will be in touch.</p></div>
+    <a class="btn btn-main" href="{% url 'join' %}">Join the Chambers</a>
+  </div>
+</section>
+{% endblock %}
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><span class="lockup" role="img" aria-label="Chambers of Men"></span><p class="tag">Keep climbing, brother.</p></div>
+      <nav aria-label="Explore">
+        <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'how_it_works' %}">How it works</a>
+        <a href="{% url 'events' %}">Events</a>
+        <a href="{% url 'media' %}">Media</a>
+      </nav>
+      <nav aria-label="Get in touch">
+        <a href="{% url 'join' %}">Join</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'privacy' %}">Privacy and terms</a>
+      </nav>
+    </div>
+    <p class="legal">&copy; {% now "Y" %} Chambers of Men</p>
+  </div>
+</footer>
+</body>
+</html>

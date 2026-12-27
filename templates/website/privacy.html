@@ -1,0 +1,24 @@
+{% extends "website/base.html" %}
+{% block title %}Privacy and terms | Chambers of Men{% endblock %}
+{% block og_title %}Privacy and terms{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Privacy and terms</h1><p class="lead">What we ask for, why, and what you can ask of us.</p></div></section>
+<section class="section base"><div class="wrap prose">
+  <h2 style="margin-top:0">What we collect</h2>
+  <p>When you join, we store your name and email, plus anything else you choose to share: phone number, town or city, what you're looking for, how you heard about us and your message. When you use the contact form, we store your name, email and message.</p>
+  <p>Joining a Christian men's movement can say something about your faith, so we treat all of it with care.</p>
+  <h2>Why we have it</h2>
+  <p>So a leader can contact you, connect you with a mentor or an Iron Circle, and tell you about gatherings. We do this because you agreed to it, and you can change your mind at any time.</p>
+  <h2>Who sees it</h2>
+  <p>Leaders of Chambers of Men who need it to look after you. The companies that host our website and deliver our email also process it for us. We don't sell your details or use them for advertising.</p>
+  <h2>How long we keep it</h2>
+  <p>For as long as you're involved or waiting to hear from us. If you ask us to delete your details, we will.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete what we hold, or ask us to stop contacting you. {% if contact_email %}Email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %}Use our <a href="{% url 'contact' %}">contact page</a>{% endif %}. In the UK, you can also complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+  <h2>Cookies</h2>
+  <p>We use one essential cookie to keep our forms secure. We don't use analytics or advertising cookies.</p>
+  <h2>Using this site</h2>
+  <p>The words, films and logo on this site belong to Chambers of Men or to the people who made them. Please ask before you reuse them. What you read here is offered as encouragement and isn't a replacement for medical, legal or financial advice.</p>
+</div></section>
+{% endblock %}
+{% block closing %}{% endblock %}

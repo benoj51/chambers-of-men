@@ -1,0 +1,11 @@
+<ul class="dates">
+  {% for event in events %}
+  <li>
+    <time datetime="{{ event.date|date:'Y-m-d' }}"><b>{{ event.date|date:"j" }}</b>{{ event.date|date:"F Y" }}</time>
+    <div><h3>{{ event.name }}</h3>
+      <p class="place">{% if event.time %}{{ event.time|time:"H:i" }}{% if event.location %}, {% endif %}{% endif %}{{ event.location }}</p>
+      {% if event.description %}<p>{{ event.description }}</p>{% endif %}</div>
+    <a class="btn btn-ghost" href="{% url 'join' %}" aria-label="Register for {{ event.name }}">Register</a>
+  </li>
+  {% endfor %}
+</ul>

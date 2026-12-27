@@ -1,0 +1,24 @@
+{% extends "website/base.html" %}
+{% block title %}Media | Chambers of Men{% endblock %}
+{% block og_title %}Chambers of Men media{% endblock %}
+{% block description %}Testimonies, teaching and conversations from Chambers of Men.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Real men, <span class="at">real stories</span></h1>
+  <p class="lead">What God is doing in the lives of ordinary men, told by the men themselves.</p>
+</div></section>
+<section class="section base"><div class="wrap">
+  {% if stories %}<div class="head"><h2>Men who have overcome</h2></div>{% include "website/partials/stories.html" %}
+  {% else %}<div class="empty"><h3>The first stories are on their way</h3><p>Men from the Chambers have been sharing what God has brought them through. Their films will be here soon.</p></div>{% endif %}
+</div></section>
+<section class="section"><div class="wrap split">
+  <div class="head reveal"><h2>Word from the Chambers</h2></div>
+  <div class="prose reveal"><p class="lead">Our podcast and video series, now in preparation. Honest panel conversations, and interviews with seasoned men on marriage, legacy and staying faithful for the long haul.</p></div>
+</div></section>
+{% if posts %}
+<section class="section base"><div class="wrap">
+  <div class="head"><h2>Latest writing</h2></div>
+  {% include "website/partials/posts.html" %}
+</div></section>
+{% endif %}
+{% endblock %}

@@ -1,14 +1,36 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - Chambers of Men</title>
-    <meta name="description" content="Learn about Chambers of Men - a movement restoring men through structured leadership, discipleship, and strategic deployment.">
-</head>
-<body>
-    <h1>About - Coming Soon</h1>
-    <p><a href="{% url 'home' %}">Back to Home</a></p>
-</body>
-</html>
+{% extends "website/base.html" %}
+{% block title %}About | Chambers of Men{% endblock %}
+{% block og_title %}About Chambers of Men{% endblock %}
+{% block description %}Why Chambers of Men exists: our vision, our five pillars and how the movement is led.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Restoring men to the <span class="at">image of God</span></h1>
+  <p class="lead">Men carry a lot, and many carry it quietly. Chambers of Men exists so that no man has to. We're a movement of men being restored by God, growing together and going back to lead well where He has placed them.</p>
+</div></section>
+
+<section class="section base"><div class="wrap split">
+  <div class="head reveal"><h2>Restoration and rebuilding</h2></div>
+  <div class="prose lead reveal">
+    <p>Restoration comes first: men brought back to who God made them to be, through discipleship and spiritual renewal.</p>
+    <p>Then rebuilding: a pattern of manhood that outlasts one generation, passed on through mentorship and shared life.</p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <p class="quote reveal">A worldwide network of Kings and Priests, unified in mission, accountable to the brotherhood, equipped to impact society.</p>
+</div></section>
+
+<section class="section base" id="pillars"><div class="wrap">
+  <div class="head reveal"><h2>The five pillars</h2><p>Each one is a part of a man's life that God wants to rebuild.</p></div>
+  <div class="reveal">{% include "website/partials/pillars.html" %}</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div class="head reveal"><h2>How it is led</h2><p>We call it the Iron Chain. Every man is connected, accountable and growing.</p></div>
+  <ol class="chain reveal">
+    <li><h3>The Council of Elders</h3><p>Provides spiritual oversight, guards our doctrine and sets direction.</p></li>
+    <li><h3>Chamber Leads</h3><p>Look after a local or regional Chamber.</p></li>
+    <li><h3>Iron Circles</h3><p>Groups of three to five men who meet weekly, each with a Circle Leader.</p></li>
+  </ol>
+</div></section>
+{% endblock %}
