@@ -70,6 +70,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'website.context_processors.site',
             ],
         },
     },
@@ -107,6 +108,12 @@ STORAGES = {
         ),
     },
 }
+
+# Canonical address used in share tags and the sitemap. The bare domain does
+# not resolve, so www is the default.
+SITE_URL = env('SITE_URL', default='https://www.chambersofmen.com').rstrip('/')
+# Shown on the contact and privacy pages only when set to an inbox that is read.
+CONTACT_EMAIL = env('CONTACT_EMAIL', default='')
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'mediafiles'

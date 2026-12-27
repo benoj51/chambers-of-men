@@ -1,0 +1,7 @@
+{% extends "website/base.html" %}
+{% block title %}Page not found | Chambers of Men{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>This path doesn't lead anywhere</h1><p class="lead">The page may have moved. Head back to the start and climb from there.</p><div class="actions"><a class="btn btn-main" href="{% url 'home' %}">Back to home</a></div></div></section>
+{% endblock %}
+{% block closing %}{% endblock %}

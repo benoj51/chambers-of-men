@@ -200,7 +200,7 @@ class PublicSiteTests(TestCase):
     def test_signup_creates_a_submission(self):
         response = self.client.post(reverse('signup'), {
             'name': 'John Smith', 'email': 'john@example.com',
-            'city': 'London', 'how_heard': 'church',
+            'city': 'London', 'how_heard': 'church', 'consent': 'on',
         })
         self.assertEqual(response.status_code, 302)
         self.assertTrue(ContactSubmission.objects.filter(email='john@example.com').exists())
@@ -214,7 +214,7 @@ class PublicSiteTests(TestCase):
     def test_signup_json_response(self):
         response = self.client.post(
             reverse('signup'),
-            {'name': 'Ajax Man', 'email': 'ajax@example.com'},
+            {'name': 'Ajax Man', 'email': 'ajax@example.com', 'consent': 'on'},
             headers={'accept': 'application/json'},
         )
         self.assertEqual(response.status_code, 200)

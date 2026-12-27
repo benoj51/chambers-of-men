@@ -157,12 +157,16 @@ The admin dashboard at `/admin` provides:
 
 ## Website Pages
 
-- `/` - Home (full landing page)
-- `/about/` - About the movement
-- `/events/` - Upcoming events
-- `/blog/` - Blog and teachings
-- `/contact/` - Contact form
-- `/signup/` - Join form (AJAX endpoint)
+- `/` - Home
+- `/about/`, `/how-it-works/`, `/events/`, `/media/`, `/contact/`, `/privacy/`
+- `/join/` - Registration. Every form posts to `/signup/`, then `/join/thank-you/`
+- `/blog/` - Writing, linked from Media once a post is published
+
+Styles are in `static/site/site.css`, on the tokens in `BRAND_v2.md`. Testimony
+films are listed in `website/stories.py`. Events come from the CRM.
+
+Optional variables: `SITE_URL` (default `https://www.chambersofmen.com`) and
+`CONTACT_EMAIL` (shown on Contact and Privacy only when set).
 
 ## Taglines
 

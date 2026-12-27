@@ -1,0 +1,12 @@
+{% extends "website/base.html" %}
+{% block title %}Welcome | Chambers of Men{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Welcome to the Chambers, <span class="at">brother</span></h1>
+  <p class="lead">We have your details. A leader will be in touch to set up your first conversation.</p>
+  <div class="actions"><a class="btn btn-ghost" href="{% url 'how_it_works' %}">See how it works</a></div>
+  <p class="quote" style="margin-top:4rem">Keep climbing, brother.</p>
+</div></section>
+{% endblock %}
+{% block closing %}{% endblock %}

@@ -1,0 +1,5 @@
+<ul class="rhythm">
+  {% for post in posts %}
+  <li><span class="when">{{ post.published_date|date:"j F Y" }}</span><div><h3><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h3>{% if post.excerpt %}<p>{{ post.excerpt }}</p>{% endif %}</div></li>
+  {% endfor %}
+</ul>

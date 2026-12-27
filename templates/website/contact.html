@@ -1,13 +1,30 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Chambers of Men</title>
-</head>
-<body>
-    <h1>Contact - Coming Soon</h1>
-    <p><a href="{% url 'home' %}">Back to Home</a></p>
-</body>
-</html>
+{% extends "website/base.html" %}
+{% block title %}Contact | Chambers of Men{% endblock %}
+{% block og_title %}Contact Chambers of Men{% endblock %}
+{% block description %}Ask Chambers of Men a question.{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap split">
+  <div>
+    <h1>Talk to us</h1>
+    <p class="lead" style="margin-top:1.6rem">Ask a question, tell us about your church or city, or let us know how we can pray for you.</p>
+    <p class="note">Want to take part? <a href="{% url 'join' %}">Join the Chambers</a> instead, and a leader will call you.</p>
+    {% if contact_email %}<p class="note">Or email <a href="mailto:{{ contact_email }}">{{ contact_email }}</a></p>{% endif %}
+  </div>
+  {% if sent %}
+  <div class="card" role="status"><h2>Thank you</h2><p style="margin-top:.8rem">Your message has reached us, and someone will reply by email.</p></div>
+  {% else %}
+  <form class="card" method="post" novalidate>
+    {% csrf_token %}
+    {% if form.errors %}<p class="alert" role="alert">Nearly there. Please check the {{ form.errors|length|pluralize:"field,fields" }} marked below.</p>{% endif %}
+    <div class="fields">
+      {% include "website/partials/field.html" with field=form.name full=1 %}
+      {% include "website/partials/field.html" with field=form.email full=1 %}
+      {% include "website/partials/field.html" with field=form.message full=1 %}
+    </div>
+    <button class="btn btn-main" type="submit">Send message</button>
+    <p class="note">We use your details only to reply. <a href="{% url 'privacy' %}">Privacy and terms</a></p>
+  </form>
+  {% endif %}
+</div></section>
+{% endblock %}
+{% block closing %}{% endblock %}

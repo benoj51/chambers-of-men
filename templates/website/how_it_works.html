@@ -1,0 +1,44 @@
+{% extends "website/base.html" %}
+{% block title %}How it works | Chambers of Men{% endblock %}
+{% block og_title %}How Chambers of Men works{% endblock %}
+{% block description %}One-to-one mentorship, Iron Circles of three to five men, and what happens after you join.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Known by a few, <span class="at">walking with many</span></h1>
+  <p class="lead">It starts small: one man to talk to, or a handful who meet every week. Everything else grows from there.</p>
+</div></section>
+
+<section class="section base"><div class="wrap split">
+  <div class="head reveal"><h2>One-to-one mentorship</h2></div>
+  <div class="prose reveal">
+    <p class="lead">You're paired with a man who has walked further down the road. You talk, you pray, and he helps you take the next step.</p>
+    <p>Our mentors, the Fathers of the Faith, are proven men who give their time to others. The younger men they walk with, the Sons of the Chambers, go on to do the same.</p>
+    <p><a class="btn btn-ghost" href="{% url 'join' %}?route=one_to_one">Ask for a mentor</a></p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div class="head reveal"><h2>Iron Circles</h2></div>
+  <div class="prose reveal">
+    <p class="lead">Three to five men, once a week, led by a Circle Leader. Small enough that nobody hides and nobody gets missed.</p>
+    <p>You share how you're really doing, open the Word, pray for one another and follow up the week after. Circles mix ages and backgrounds on purpose, because we learn from men who aren't like us.</p>
+    <p class="verse-line">As iron sharpens iron.<cite>Proverbs 27:17</cite></p>
+    <p><a class="btn btn-ghost" href="{% url 'join' %}?route=iron_circle">Ask for a circle</a></p>
+  </div>
+</div></section>
+
+<section class="section base"><div class="wrap">
+  <div class="head reveal"><h2>What happens when you join</h2></div>
+  <div class="reveal">{% include "website/partials/steps.html" %}</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div class="head reveal"><h2>Good questions</h2></div>
+  <div class="prose reveal">
+    <h3>Do I need to have it all together?</h3><p>No. Come as you are. Restoration is the point.</p>
+    <h3>I'm new to faith. Is this for me?</h3><p>Yes. Tell us where you are when you register and we'll start from there.</p>
+    <h3>I don't know which route to choose.</h3><p>Pick "I'm not sure yet" on the form. The first call will help you decide.</p>
+    <h3>Can I serve or mentor other men?</h3><p>We'd like to hear from you. Register and say so in the message.</p>
+  </div>
+</div></section>
+{% endblock %}

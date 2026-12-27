@@ -1,13 +1,8 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog - Chambers of Men</title>
-</head>
-<body>
-    <h1>Blog - Coming Soon</h1>
-    <p><a href="{% url 'home' %}">Back to Home</a></p>
-</body>
-</html>
+{% extends "website/base.html" %}
+{% block title %}Writing | Chambers of Men{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Writing</h1></div></section>
+<section class="section base"><div class="wrap">
+  {% if posts %}{% include "website/partials/posts.html" %}{% else %}<div class="empty"><h2>Nothing published yet</h2><p>Teaching and devotionals will appear here.</p></div>{% endif %}
+</div></section>
+{% endblock %}

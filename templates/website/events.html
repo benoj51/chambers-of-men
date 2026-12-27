@@ -1,13 +1,24 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events - Chambers of Men</title>
-</head>
-<body>
-    <h1>Events - Coming Soon</h1>
-    <p><a href="{% url 'home' %}">Back to Home</a></p>
-</body>
-</html>
+{% extends "website/base.html" %}
+{% block title %}Events | Chambers of Men{% endblock %}
+{% block og_title %}Chambers of Men events{% endblock %}
+{% block description %}Upcoming gatherings, prayer nights and conferences from Chambers of Men.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap">
+  <h1>Where the brothers <span class="at">gather</span></h1>
+  <p class="lead">We pray, worship, learn and eat together.</p>
+</div></section>
+<section class="section base"><div class="wrap">
+  <div class="head"><h2>Coming up</h2></div>
+  {% if events %}{% include "website/partials/dates.html" %}
+  {% else %}<div class="empty"><h3>The next date is being set</h3><p>Join the Chambers and we'll tell you as soon as it's confirmed.</p><a class="btn btn-main" href="{% url 'join' %}">Join the Chambers</a></div>{% endif %}
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="head reveal"><h2>The rhythm we're building</h2></div>
+  <ul class="rhythm reveal">
+    <li><span class="when">The launch</span><div><h3>Men Reborn</h3><p>A launch weekend where men are welcomed in and placed in their Iron Circles.</p></div></li>
+    <li><span class="when">Every month</span><div><h3>Man at the Altar</h3><p>A night of prayer and worship. The engine of everything else we do.</p></div></li>
+    <li><span class="when">Twice a year</span><div><h3>Leadership Summit</h3><p>Focused training for the men who lead Chambers and Iron Circles.</p></div></li>
+    <li><span class="when">Once a year</span><div><h3>Gathering of the Chambers</h3><p>Men from every Chamber in one place, for vision and commissioning.</p></div></li>
+  </ul>
+</div></section>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "website/base.html" %}
+{% block title %}Join | Chambers of Men{% endblock %}
+{% block og_title %}Join Chambers of Men{% endblock %}
+{% block description %}Register with Chambers of Men. A leader will be in touch to help you find a mentor or an Iron Circle.{% endblock %}
+{% block robots %}<link rel="canonical" href="{{ site_url }}{% url 'join' %}">{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap split">
+  <div>
+    <h1>Enter the <span class="at">Chambers</span></h1>
+    <p class="lead" style="margin:1.6rem 0 3rem">It takes a minute. Only your name and email are required.</p>
+    <h2 class="sr">What happens next</h2>
+    {% include "website/partials/steps.html" with stack=1 %}
+  </div>
+  <form class="card" method="post" action="{% url 'signup' %}" novalidate>
+    {% csrf_token %}
+    {% if form.errors %}<p class="alert" role="alert">Nearly there. Please check the {{ form.errors|length|pluralize:"field,fields" }} marked below.</p>{% endif %}
+    <div class="fields">
+      {% include "website/partials/field.html" with field=form.name full=1 %}
+      {% include "website/partials/field.html" with field=form.email full=1 %}
+      {% include "website/partials/field.html" with field=form.phone %}
+      {% include "website/partials/field.html" with field=form.city %}
+      <fieldset class="field full"><legend>{{ form.route.label }} <span class="opt">(optional)</span></legend>
+        <div class="choices">{% for option in form.route %}<label for="{{ option.id_for_label }}">{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% endfor %}</div>
+      </fieldset>
+      {% include "website/partials/field.html" with field=form.how_heard full=1 %}
+      {% include "website/partials/field.html" with field=form.message full=1 %}
+      {% include "website/partials/consent.html" with field=form.consent %}
+    </div>
+    <button class="btn btn-main" type="submit">Join the Chambers</button>
+  </form>
+</div></section>
+{% endblock %}
+{% block closing %}{% endblock %}

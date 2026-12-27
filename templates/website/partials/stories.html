@@ -1,0 +1,5 @@
+<div class="stories">
+  {% for story in stories %}
+  <article><iframe class="film" src="https://www.youtube-nocookie.com/embed/{{ story.youtube_id }}" title="{{ story.name }}'s story" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe><h3>{{ story.name }}</h3><p>{{ story.line }}</p></article>
+  {% endfor %}
+</div>
